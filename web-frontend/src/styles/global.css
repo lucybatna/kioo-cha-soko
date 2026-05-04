@@ -1,0 +1,687 @@
+/* Tailwind CSS base */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8f0e8 100%);
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ========================================
+   NAVBAR STYLES
+   ======================================== */
+
+.navbar {
+    background: linear-gradient(135deg, #0f5c2f 0%, #1a7a3a 100%);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+.navbar-links a:hover {
+    color: #d1fae5;
+}
+
+.navbar-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #d1fae5;
+    transition: width 0.3s ease;
+}
+
+.navbar-links a:hover::after {
+    width: 100%;
+}
+
+.logout-btn {
+    background-color: #dc2626;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background-color: #b91c1c;
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   BUTTON STYLES
+   ======================================== */
+
+.btn-primary {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(22, 163, 74, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #16a34a;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: 2px solid #16a34a;
+}
+
+.btn-secondary:hover {
+    background: #16a34a;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    color: #9ca3af;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+}
+
+/* ========================================
+   PRODUCTS GRID
+   ======================================== */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+@media (max-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .products-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+.product-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.product-image-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #f3f4f6;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-image:hover {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 1rem;
+}
+
+.product-name {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #166534;
+    margin-bottom: 0.25rem;
+}
+
+.product-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #16a34a;
+    margin: 0.5rem 0;
+}
+
+.product-category {
+    display: inline-block;
+    background: #f3f4f6;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    color: #4b5563;
+}
+
+/* ========================================
+   REGIONS GRID
+   ======================================== */
+
+.regions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+@media (max-width: 1024px) {
+    .regions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .regions-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+.region-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: block;
+}
+
+.region-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+.region-card-inner {
+    padding: 1.5rem;
+}
+
+.region-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.region-name {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #166534;
+    margin-bottom: 0.5rem;
+}
+
+.region-description {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.region-products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.region-product-tag {
+    background: #f3f4f6;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    color: #4b5563;
+}
+
+.region-link {
+    font-size: 0.875rem;
+    color: #16a34a;
+    font-weight: 500;
+    margin-top: 0.5rem;
+}
+
+/* ========================================
+   MESSAGES CSS
+   ======================================== */
+
+.messages-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 180px);
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.messages-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, #0f5c2f, #1a7a3a);
+    color: white;
+}
+
+.conversations-list {
+    width: 320px;
+    background: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.conversation-item:hover {
+    background: #f1f5f9;
+}
+
+.conversation-item.active {
+    background: #dcfce7;
+    border-left: 3px solid #16a34a;
+}
+
+.conversation-avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #0f5c2f, #1a7a3a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.message-bubble {
+    max-width: 70%;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+}
+
+.message-bubble.sent {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: white;
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.message-bubble.received {
+    background: white;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+}
+
+.message-input-area {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+}
+
+.message-input {
+    flex: 1;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    resize: none;
+    font-family: inherit;
+}
+
+.send-btn {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ========================================
+   PAYMENT FLOW STYLES
+   ======================================== */
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.step-number {
+    width: 36px;
+    height: 36px;
+    background: #e5e7eb;
+    color: #6b7280;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+}
+
+.step.active .step-number {
+    background: #16a34a;
+    color: white;
+}
+
+.step-label {
+    font-size: 10px;
+    color: #9ca3af;
+    text-align: center;
+}
+
+.step.active .step-label {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.step-line {
+    flex: 1;
+    height: 2px;
+    background: #e5e7eb;
+    margin: 0 8px;
+    margin-bottom: 24px;
+}
+
+.step-line.active {
+    background: #16a34a;
+}
+
+/* ========================================
+   WHATSAPP SECTION
+   ======================================== */
+
+.whatsapp-section {
+    padding: 1rem;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.whatsapp-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, #075e54, #128c7e);
+    border-radius: 0.75rem;
+    color: white;
+}
+
+.whatsapp-btn {
+    background: white;
+    color: #075e54;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.8rem;
+    transition: all 0.3s;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+    .products-grid,
+    .regions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .conversations-list {
+        width: 280px;
+    }
+    
+    .navbar-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .navbar-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .products-grid,
+    .regions-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    
+    .messages-body {
+        flex-direction: column;
+    }
+    
+    .conversations-list {
+        width: 100%;
+        max-height: 200px;
+    }
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #16a34a;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #15803d;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card, .region-card, .message-bubble {
+    animation: fadeIn 0.5s ease-out;
+}/* ========================================
+   DASHBOARD HOME STYLES
+   ======================================== */
+
+/* Dashboard Home Styles */
+.dashboard-home {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Stats Cards Animation */
+.dashboard-home .border-l-4 {
+    transition: transform 0.2s ease;
+}
+
+.dashboard-home .border-l-4:hover {
+    transform: translateY(-2px);
+}
+
+/* Menu Icons */
+.dashboard-home .w-14.h-14 {
+    transition: all 0.2s ease;
+}
+
+.dashboard-home .w-14.h-14:hover {
+    transform: scale(1.05);
+}
+
+/* Recent Products */
+.dashboard-home .w-full.h-20 {
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+}
+
+/* Logo Styles */
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: default;
+}
+
+.navbar-logo .logo-text {
+    font-size: 1.2rem;
+}
+
+
+/* ========================================
+   MARKETS PAGE STYLES
+   ======================================== */
+
+/* Markets Page Styles */
+.markets-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.markets-nav {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.markets-nav::-webkit-scrollbar {
+    height: 4px;
+}
+
+.markets-nav::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.markets-nav::-webkit-scrollbar-thumb {
+    background: #16a34a;
+    border-radius: 4px;
+}
+
+.market-tab {
+    transition: all 0.3s ease;
+}
+
+.market-tab:hover {
+    transform: translateY(-2px);
+}
